@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sync-projects"
+version = "1.0.0"
+description = "Safe, cross-platform GitHub workspace synchronizer for local Git repositories"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [
+    { name = "miguelfm" },
+]
+keywords = ["git", "github", "sync", "cli", "workspace", "repositories"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Topic :: Software Development :: Version Control :: Git",
+]
+
+[project.urls]
+Homepage = "https://github.com/miguelfm/sync-projects"
+Repository = "https://github.com/miguelfm/sync-projects"
+Issues = "https://github.com/miguelfm/sync-projects/issues"
+
+[project.scripts]
+sync-projects = "sync_projects.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
