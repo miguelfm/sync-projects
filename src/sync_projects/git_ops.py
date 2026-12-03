@@ -119,6 +119,7 @@ def run_git(
     args: Sequence[str],
     *,
     env: Mapping[str, str] | None = None,
+    input_text: str | None = None,
 ) -> GitResult:
     """Execute ``git`` and capture UTF-8 stdout/stderr without interactive prompts."""
     cmd: list[str] = ["git"]
@@ -127,7 +128,6 @@ def run_git(
     cmd.extend(args)
 
     kwargs: dict[str, object] = {
-        "stdin": subprocess.DEVNULL,
         "stdout": subprocess.PIPE,
         "stderr": subprocess.PIPE,
         "text": True,
@@ -135,6 +135,10 @@ def run_git(
         "errors": "replace",
         "env": build_git_env(env),
     }
+    if input_text is None:
+        kwargs["stdin"] = subprocess.DEVNULL
+    else:
+        kwargs["input"] = input_text
     if sys.platform == "win32":
         kwargs["creationflags"] = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
